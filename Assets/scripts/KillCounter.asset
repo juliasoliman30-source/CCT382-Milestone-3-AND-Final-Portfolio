@@ -13,6 +13,4 @@ MonoBehaviour:
   m_Name: KillCounter
   m_EditorClassIdentifier: Assembly-CSharp::KillCounterSO
   killCount: 0
-  killSound: {fileID: 8300000, guid: 2cda45522937df948a684eb6d99d9888, type: 3}
-  minPitch: 0.8
-  maxPitch: 1.2
+  killEvent: {fileID: 11400000, guid: a6228f2b5ed364585810f1842a044270, type: 2}

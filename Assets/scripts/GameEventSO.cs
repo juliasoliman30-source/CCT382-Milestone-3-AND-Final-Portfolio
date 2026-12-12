@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Lab/Game Event")]
 public class GameEventSO : ScriptableObject
 {
     public event System.Action OnRaised;

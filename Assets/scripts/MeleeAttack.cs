@@ -1,15 +1,20 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 
 public class MeleeAttack : MonoBehaviour
 {
+    [Header("Hitbox")]
     public float radius = 1f;
     public float forwardOffset = 1f;
     public float heightOffset = 1f;
     public LayerMask targetLayer;
+    public float aimRange = 3f;
+    public int damage = 1;
+
+    [Header("Feedback")]
     public Animator animator;
-    public AudioSource swingSound;
+    public GameEventSO swingEvent;
 
     private void Awake()
     {
@@ -23,14 +28,40 @@ public class MeleeAttack : MonoBehaviour
 
         if (clicked || pressedF)
         {
+            FaceNearestTarget();
             animator.SetTrigger("Attack");
 
-            if (swingSound != null)
-            {
-                swingSound.Play();
-            }
+            if (swingEvent != null) swingEvent.Raise();
 
             Attack();
+        }
+    }
+
+    private void FaceNearestTarget()
+    {
+        Collider[] nearby = Physics.OverlapSphere(transform.position, aimRange, targetLayer);
+
+        Collider closest = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (Collider c in nearby)
+        {
+            float distance = (c.transform.position - transform.position).sqrMagnitude;
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closest = c;
+            }
+        }
+
+        if (closest == null) return;
+
+        Vector3 direction = closest.transform.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
         }
     }
 
@@ -38,16 +69,20 @@ public class MeleeAttack : MonoBehaviour
     {
         Collider[] hits = Physics.OverlapSphere(HitCenter(), radius, targetLayer);
 
+        if (hits.Length == 0)
+        {
+            Debug.Log("Swing: nothing hit");
+        }
+
         List<TargetDeath> alreadyHit = new List<TargetDeath>();
 
         foreach (Collider hit in hits)
         {
-
             TargetDeath target = hit.GetComponentInParent<TargetDeath>();
             if (target != null && !alreadyHit.Contains(target))
             {
                 alreadyHit.Add(target);
-                target.TakeHit();
+                target.TakeHit(damage);
             }
         }
     }

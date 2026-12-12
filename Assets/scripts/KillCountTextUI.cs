@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class KillCountTextUI : MonoBehaviour
 {
+    public GameEventSO killEvent;
     public KillCounterSO killCounter;
     public TMP_Text label;
 
@@ -11,7 +12,22 @@ public class KillCountTextUI : MonoBehaviour
         if (label == null) label = GetComponent<TMP_Text>();
     }
 
-    private void Update()
+    private void OnEnable()
+    {
+        killEvent.OnRaised += Refresh;
+    }
+
+    private void OnDisable()
+    {
+        killEvent.OnRaised -= Refresh;
+    }
+
+    private void Start()
+    {
+        Refresh();
+    }
+
+    private void Refresh()
     {
         label.text = "Kills: " + killCounter.killCount;
     }

@@ -44,11 +44,13 @@ Material:
     m_Floats:
     - _DissolveAmount: 0
     - _EdgeWidth: 0.05
+    - _FlashAmount: 0
     - _NoiseScale: 30
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColour: {r: 1, g: 0.20423354, b: 0, a: 1}
     - _EdgeColor: {r: 1, g: 0.1231946, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

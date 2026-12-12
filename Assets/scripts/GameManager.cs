@@ -3,11 +3,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+
 public class GameManager : MonoBehaviour
 {
     public GameEventSO winEvent;
     public GameEventSO healthChangedEvent;
     public HealthSO health;
+    public KillCounterSO killCounter;
     public GameObject endPanel;
     public TMP_Text endText;
 
@@ -17,6 +19,7 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         health.ResetHealth();
+        if (killCounter != null) killCounter.killCount = 0;
         endPanel.SetActive(false);
     }
 

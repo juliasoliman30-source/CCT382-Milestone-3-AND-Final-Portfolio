@@ -3,23 +3,33 @@ using UnityEngine;
 
 public class TargetDeath : MonoBehaviour
 {
+    public int health = 3;
     public KillCounterSO killCounter;
+    public GameEventSO hitEvent;
+    public float flashDuration = 0.15f;
     public float dissolveDelay = 1f;
     public float dissolveDuration = 1f;
 
-    public int hitsToKill = 3;
-
-    private int hitsTaken;
     private bool isDead;
 
-    public void TakeHit()
+    public void TakeHit(int damage)
     {
         if (isDead) return;
 
-        hitsTaken++;
-        Debug.Log(name + " was hit (" + hitsTaken + "/" + hitsToKill + ")");
+        health -= damage;
+        Debug.Log(name + " was hit for " + damage + " (health left: " + Mathf.Max(health, 0) + ")");
 
-        if (hitsTaken >= hitsToKill) Die();
+        if (hitEvent != null) hitEvent.Raise();
+
+        if (health > 0)
+        {
+            EnemyAI ai = GetComponent<EnemyAI>();
+            if (ai != null) ai.OnHit();
+        }
+
+        StartCoroutine(Flash());
+
+        if (health <= 0) Die();
     }
 
     private void Die()
@@ -30,11 +40,25 @@ public class TargetDeath : MonoBehaviour
         Debug.Log(name + " died");
         GetComponent<Collider>().enabled = false;
 
-        // If this is the enemy, stop it chasing.
         EnemyAI ai = GetComponent<EnemyAI>();
         if (ai != null) ai.Stop();
 
         StartCoroutine(Dissolve());
+    }
+
+    private IEnumerator Flash()
+    {
+        Material material = GetComponent<Renderer>().material;
+        float amount = 1f;
+
+        while (amount > 0f)
+        {
+            material.SetFloat("_FlashAmount", amount);
+            amount -= Time.deltaTime / flashDuration;
+            yield return null;
+        }
+
+        material.SetFloat("_FlashAmount", 0f);
     }
 
     private IEnumerator Dissolve()
@@ -57,7 +81,7 @@ public class TargetDeath : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning(name + ": Kill Counter field is empty, so the kill was not counted");
+            Debug.LogWarning(name + ": Kill Counter field is empty, so the kill did not count");
         }
         Destroy(gameObject);
     }
