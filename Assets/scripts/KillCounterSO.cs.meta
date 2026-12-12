@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: c10114ff302f19f45b1562763fe0b54a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - killEvent: {fileID: 11400000, guid: a6228f2b5ed364585810f1842a044270, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
