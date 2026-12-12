@@ -4,12 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class ThirdPersonMovement : MonoBehaviour
 {
-
-    public AudioSource footstepSource;
-    public AudioClip[] footstepClips;
-    public float footstepInterval = 0.5f;
-    public float runstepInterval = 0.3f;
-
+    [Header("Movement Settings")]
     public float walkSpeed = 2f;
 
     public float runSpeed = 5f;
@@ -20,26 +15,81 @@ public class ThirdPersonMovement : MonoBehaviour
 
     public Key runKey = Key.LeftShift;
 
+    [Header("Jump")]
+    public Key jumpKey = Key.Space;
+
+    public float jumpHeight = 1.2f;
+
+    public string groundedParameter = "IsGrounded";
+
+    public float airborneDelay = 0.15f;
+
+    [Header("Crouch")]
+    public Key crouchKey = Key.LeftCtrl;
+
+    public float crouchSpeed = 1.2f;
+
+    public float crouchHeight = 1.2f;
+
+    public string crouchParameter = "IsCrouching";
+
+    [Header("Animation")]
     public Animator animator;
+
     public string speedParameter = "Speed";
 
     private CharacterController controller;
     private Transform cameraTransform;
     private float verticalVelocity;
+    private float airTime;
     private int speedHash;
+    private int crouchHash;
+    private int groundedHash;
 
-    private float stepTimer;
+    private float standingHeight;
+    private Vector3 standingCenter;
+    private bool isCrouching;
+    private bool animatorHasCrouchParameter;
+    private bool animatorHasGroundedParameter;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        speedHash = Animator.StringToHash(speedParameter);
+        crouchHash = Animator.StringToHash(crouchParameter);
+        groundedHash = Animator.StringToHash(groundedParameter);
+
+        standingHeight = controller.height;
+        standingCenter = controller.center;
+        crouchHeight = Mathf.Clamp(crouchHeight, controller.radius * 2f, standingHeight);
 
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
         }
 
-        speedHash = Animator.StringToHash(speedParameter);
+        if (animator == null)
+        {
+            Debug.LogWarning("ThirdPersonMovement: no Animator found on " + name +
+                             ", so animations will not play.", this);
+        }
+        else
+        {
+
+            animator.applyRootMotion = false;
+
+            if (animator.runtimeAnimatorController == null)
+            {
+                Debug.LogWarning("ThirdPersonMovement: the Animator on " + animator.name +
+                                 "has no controller assigned.", animator);
+            }
+            else
+            {
+                animatorHasCrouchParameter = HasParameter(crouchHash);
+                animatorHasGroundedParameter = HasParameter(groundedHash);
+
+            }
+        }
     }
 
     private void Update()
@@ -53,12 +103,23 @@ public class ThirdPersonMovement : MonoBehaviour
         }
         if (cameraTransform == null) return;
 
+        if (keyboard[crouchKey].wasPressedThisFrame)
+        {
+            if (!isCrouching)
+            {
+                SetCrouch(true);
+            }
+            else if (CanStandUp())
+            {
+                SetCrouch(false);
+            }
+        }
+
         float horizontal = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
                          - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
         float vertical = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
                        - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
         Vector3 input = Vector3.ClampMagnitude(new Vector3(horizontal, 0f, vertical), 1f);
-
 
         Vector3 cameraForward = cameraTransform.forward;
         cameraForward.y = 0f;
@@ -68,67 +129,105 @@ public class ThirdPersonMovement : MonoBehaviour
         cameraRight.Normalize();
         Vector3 moveDirection = cameraForward * input.z + cameraRight * input.x;
 
-        if (animator != null)
-        {
-            bool attacking = animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack")
-                        || animator.GetNextAnimatorStateInfo(0).IsTag("Attack");
-            if (attacking) moveDirection = Vector3.zero;
-        }
+        bool attacking = IsAttacking();
+        if (attacking) moveDirection = Vector3.zero;
 
         bool isMoving = moveDirection.sqrMagnitude > 0.001f;
+        bool isRunning = !isCrouching && keyboard[runKey].isPressed;
 
-        bool isRunning = keyboard[runKey].isPressed;
-        float targetSpeed = isMoving ? (isRunning ? runSpeed : walkSpeed) : 0f;
+        float moveSpeed;
+        if (isCrouching) moveSpeed = crouchSpeed;
+        else if (isRunning) moveSpeed = runSpeed;
+        else moveSpeed = walkSpeed;
 
-        if (moveDirection.sqrMagnitude > 0.001f)
+        float targetSpeed = isMoving ? moveSpeed : 0f;
+
+        if (isMoving)
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
         }
 
-        if (controller.isGrounded && verticalVelocity < 0f)
+        bool grounded = controller.isGrounded;
+
+        if (grounded && verticalVelocity < 0f)
         {
             verticalVelocity = -2f;
         }
+
+        if (grounded && !isCrouching && !attacking && keyboard[jumpKey].wasPressedThisFrame)
+        {
+            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            airTime = airborneDelay;
+        }
+
         verticalVelocity += gravity * Time.deltaTime;
 
         Vector3 velocity = moveDirection * targetSpeed;
         velocity.y = verticalVelocity;
         controller.Move(velocity * Time.deltaTime);
 
-        if (animator != null && !string.IsNullOrEmpty(speedParameter))
+        if (animator != null)
         {
-            animator.SetFloat(speedHash, targetSpeed, 0.1f, Time.deltaTime);
-        }
-
-        HandleFootsteps(isMoving, isRunning);
-    }
-
-    private void HandleFootsteps(bool isMoving, bool isRunning)
-    {
-        if (controller.isGrounded && isMoving)
-        {
-            stepTimer -= Time.deltaTime;
-
-            if (stepTimer <= 0f)
+            if (!string.IsNullOrEmpty(speedParameter))
             {
-                PlayFootstepSound();
-                stepTimer = isRunning ? runstepInterval : footstepInterval;
+                animator.SetFloat(speedHash, targetSpeed, 0.1f, Time.deltaTime);
+            }
+
+            if (animatorHasCrouchParameter)
+            {
+                animator.SetBool(crouchHash, isCrouching);
+            }
+
+            if (animatorHasGroundedParameter)
+            {
+
+                if (controller.isGrounded) airTime = 0f;
+                else airTime += Time.deltaTime;
+
+                animator.SetBool(groundedHash, airTime < airborneDelay);
             }
         }
-        else
-        {
-            stepTimer = 0.15f;
-        }
     }
 
-    private void PlayFootstepSound()
+    private bool IsAttacking()
     {
-        if (footstepSource == null || footstepClips == null || footstepClips.Length == 0) return;
+        if (animator == null || animator.runtimeAnimatorController == null) return false;
+
+        return animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack")
+            || animator.GetNextAnimatorStateInfo(0).IsTag("Attack");
+    }
+
+    private void SetCrouch(bool crouch)
+    {
+        isCrouching = crouch;
+
+        float newHeight = crouch ? crouchHeight : standingHeight;
+        float bottom = standingCenter.y - standingHeight * 0.5f;
+
+        controller.height = newHeight;
+        controller.center = new Vector3(standingCenter.x, bottom + newHeight * 0.5f, standingCenter.z);
+    }
+
+    private bool CanStandUp()
+    {
+        float radius = controller.radius;
+        float extraHeight = standingHeight - controller.height;
+        if (extraHeight <= 0.001f) return true;
+
+        Vector3 origin = transform.TransformPoint(controller.center)
+                       + Vector3.up * (controller.height * 0.5f - radius);
+
+        return !Physics.SphereCast(origin, radius * 0.95f, Vector3.up, out _, extraHeight,
+                                   ~0, QueryTriggerInteraction.Ignore);
+    }
+
+    private bool HasParameter(int hash)
+    {
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
         {
-            AudioClip clip = footstepClips[Random.Range(0, footstepClips.Length)];
-            footstepSource.pitch = Random.Range(0.9f, 1.1f);
-            footstepSource.PlayOneShot(clip);
+            if (parameter.nameHash == hash) return true;
         }
+        return false;
     }
 }

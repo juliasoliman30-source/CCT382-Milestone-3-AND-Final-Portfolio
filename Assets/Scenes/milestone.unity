@@ -7356,16 +7356,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf702f111b334d278f410a9ef3bcbac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonMovement
-  footstepSource: {fileID: 382925497}
-  footstepClips:
-  - {fileID: 8300000, guid: f1855d343878aa947908ddc569218d88, type: 3}
-  footstepInterval: 0.5
-  runstepInterval: 0.3
   walkSpeed: 2
   runSpeed: 5
   turnSpeed: 10
   gravity: -20
   runKey: 51
+  jumpKey: 1
+  jumpHeight: 1.4
+  groundedParameter: IsGrounded
+  airborneDelay: 0.15
+  crouchKey: 57
+  crouchSpeed: 1.2
+  crouchHeight: 1.2
+  crouchParameter: IsCrouching
   animator: {fileID: 0}
   speedParameter: Speed
 --- !u!95 &537693474 stripped
@@ -13585,63 +13588,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &1469651596
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1469651598}
-  - component: {fileID: 1469651597}
-  m_Layer: 0
-  m_Name: NavMesh Link
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1469651597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1469651596}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6eeb5dc026fdf4b488bc7ae0138ab719, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
-  m_SerializedVersion: 1
-  m_AgentTypeID: 0
-  m_StartPoint: {x: -0.4129373, y: 0, z: -4.8362594}
-  m_EndPoint: {x: -0.3557636, y: 0, z: 7.2530627}
-  m_StartTransform: {fileID: 0}
-  m_EndTransform: {fileID: 0}
-  m_Activated: 1
-  m_Width: 2
-  m_CostModifier: 1
-  m_IsOverridingCost: 0
-  m_Bidirectional: 1
-  m_AutoUpdatePosition: 0
-  m_Area: 0
---- !u!4 &1469651598
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1469651596}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.9103229, z: -0, w: -0.41389877}
-  m_LocalPosition: {x: 9.23, y: 0, z: 15}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 228.9, z: 0}
 --- !u!1 &1469799715
 GameObject:
   m_ObjectHideFlags: 0
@@ -20447,4 +20393,3 @@ SceneRoots:
   - {fileID: 947364059}
   - {fileID: 77356419}
   - {fileID: 281058580}
-  - {fileID: 1469651598}
