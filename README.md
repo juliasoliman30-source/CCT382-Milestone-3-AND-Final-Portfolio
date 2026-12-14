@@ -30,12 +30,13 @@ NAVMESH, NAVMESH AGENT, AND HIT FLASH VFX
 <p align="center">
 <img width="426" height="240" alt="attacking ai agent" src="https://github.com/user-attachments/assets/6cb5dedf-fba0-49bf-b0b3-5af6878e9295"/>
 <br/>
-<em>AI Agent attacking the player, demonstrating combat behaviour and hit feedback.</em>
+<em>The AI Agent has Patrol, Chase, Investigate, and Attack states, with different behaviours that switch according to player proximity.</em>
 </p>
 
 </div>
 
 **Architecture Summary**
+<br/>
 This project features a variety of features that were worked on over the course of September-December 2026.
 All files in this repository are for the entire Unity 6.3 Project and are necessary for it to function. This project features a third-person character that the player controls and an AI Agent that searches for the player. The player can engage in combat with a three-hit combo and eliminate all enemy components (static or dynamic). The Player can also take damage from the AI Agent, and the game ends if the player depletes their health entirely. There is a Win Event, with a room containing that trigger.
 
