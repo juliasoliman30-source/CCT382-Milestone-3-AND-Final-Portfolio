@@ -1,25 +1,32 @@
 # CCT382 Final Portfolio
 
 **GIFs of Mechanics**
+<div align="center">
 
 THIRD-PERSON CHARACTER RIG AND CINEMACHINE CAMERA
+
 <img width="426" height="240" alt="third person rig" src="https://github.com/user-attachments/assets/ed241aae-bc7b-4cf2-b323-b1df7bf08be5" />
 
 <img width="426" height="240" alt="jump" src="https://github.com/user-attachments/assets/29bc6e6b-40ef-4250-b134-a09ee46611c7" />
 
-COMBAT W/ MULTI-HIT COMBO, SCRIPTABLEOBJECT KILL COUNTER, AND SHADERLAB VFX
+COMBAT WITH MULTI-HIT COMBO, SCRIPTABLEOBJECT KILL COUNTER, AND SHADERLAB VFX
+
 <img width="426" height="240" alt="multi hit combo" src="https://github.com/user-attachments/assets/3e08c52d-9eca-43b7-87db-5db8abfbeb7c" />
+
 <img width="426" height="240" alt="more attacking" src="https://github.com/user-attachments/assets/c248e928-033c-4c60-813a-795e6c759b0f" />
 
+SCRIPTABLE OBJECTS WITH UI
 
-SCRIPTABLE OBJECTS W/ UI
 <img width="426" height="240" alt="scriptable object health" src="https://github.com/user-attachments/assets/c7df171a-1762-4d75-9a61-5fca1d451e3e" />
 
-NAVMESH, NAVMESH AGENT, HIT FLASH VFX
+NAVMESH, NAVMESH AGENT, AND HIT FLASH VFX
+
 <img width="426" height="240" alt="ai agent" src="https://github.com/user-attachments/assets/8ceb7353-7c45-42a9-bbc3-7f40bfafa17b" />
-The AI Agent has Patrol, Chase, Investigate, and Attack states, with different behaviours that switch according to player vicinity
+AI Agent navigation and state-based behaviour. The agent has Patrol, Chase, Investigate, and Attack states, switching behaviours according to player proximity.
 
 <img width="426" height="240" alt="attacking ai agent" src="https://github.com/user-attachments/assets/6cb5dedf-fba0-49bf-b0b3-5af6878e9295" />
+
+</div>
 
 **Architecture Summary**
 This project features a variety of features that were worked on over the course of September-December 2026.
