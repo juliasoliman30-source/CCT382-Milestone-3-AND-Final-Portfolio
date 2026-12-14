@@ -17,14 +17,21 @@ COMBAT WITH MULTI-HIT COMBO, SCRIPTABLEOBJECT KILL COUNTER, AND SHADERLAB VFX
 
 SCRIPTABLE OBJECTS WITH UI
 
-<img width="426" height="240" alt="scriptable object health" src="https://github.com/user-attachments/assets/c7df171a-1762-4d75-9a61-5fca1d451e3e" />
+<p align="center">
+<img width="426" height="240" alt="scriptable object health" src="https://github.com/user-attachments/assets/c7df171a-1762-4d75-9a61-5fca1d451e3e"/>
+</p>
 
 NAVMESH, NAVMESH AGENT, AND HIT FLASH VFX
 
-<img width="426" height="240" alt="ai agent" src="https://github.com/user-attachments/assets/8ceb7353-7c45-42a9-bbc3-7f40bfafa17b" />
-AI Agent navigation and state-based behaviour. The agent has Patrol, Chase, Investigate, and Attack states, switching behaviours according to player proximity.
+<p align="center">
+<img width="426" height="240" alt="ai agent" src="https://github.com/user-attachments/assets/8ceb7353-7c45-42a9-bbc3-7f40bfafa17b"/>
+</p>
 
-<img width="426" height="240" alt="attacking ai agent" src="https://github.com/user-attachments/assets/6cb5dedf-fba0-49bf-b0b3-5af6878e9295" />
+<p align="center">
+<img width="426" height="240" alt="attacking ai agent" src="https://github.com/user-attachments/assets/6cb5dedf-fba0-49bf-b0b3-5af6878e9295"/>
+<br/>
+<em>AI Agent attacking the player, demonstrating combat behaviour and hit feedback.</em>
+</p>
 
 </div>
 
