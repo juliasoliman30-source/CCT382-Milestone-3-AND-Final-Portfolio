@@ -50,6 +50,13 @@ _Here are the list of following Unity Systems used for this Project:_
 - MonoBehaviour Scripts
 - UI Canvas + TextMeshPro
 
+**FOR ENTIRE PROJECT PROGRESSION:**
+<br/>
+Please take a look at the previous Repositories
+- Milestone 1: https://github.com/juliasoliman30-source/CCT382-Milestone-1
+- Milestone 2: https://github.com/juliasoliman30-source/CCT382-Milestone-2-Hero-Mechanic
+
+
 **Instructions to Run Build**
 1. Click "Releases" and download the build files
 2. Download depending on your OS (Windows or Mac)
