@@ -59,5 +59,6 @@ Please take a look at the previous Repositories
 
 **Instructions to Run Build**
 1. Click "Releases" and download the build files
-2. Download depending on your OS (Windows or Mac)
-3. Run the application file (NOTE: THERE IS NO MENU FOR CLOSING THE GAME. YOU MUST YOUR NATIVE FILE EXIT BUTTON)
+2. Download the entire v1.0.0 release on your PC (Windows or Mac)
+3. Extract the BUILD ZIP file.
+4. Run the application file correspongding to your OS (NOTE: THERE IS NO MENU FOR CLOSING THE GAME. YOU MUST YOUR NATIVE FILE EXIT BUTTON)
